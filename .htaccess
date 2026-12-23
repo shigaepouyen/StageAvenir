@@ -1,11 +1,13 @@
 Options -Indexes
 
-<FilesMatch "^\.">
+<FilesMatch "^\.|\.(sql|md)$|^composer\.(json|lock)$">
     Require all denied
 </FilesMatch>
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Code, configuration, scripts CRON et dependances : jamais servis par le web.
+    RewriteRule ^(app|config|docs|scripts|vendor)(/|$) - [F,L]
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^ index.php [QSA,L]
