@@ -77,14 +77,14 @@ SMTP_TIMEOUT_SECONDS=15
 Important :
 - utilisez un mot de passe d'application Google, pas le mot de passe habituel du compte
 - laissez `.env.local` hors du depot git
-- en cas de doute sur l'envoi des emails, utilisez temporairement `mail_diagnostic.php`, puis supprimez-le du serveur
+- si `mail_diagnostic.php` est encore present sur le serveur (ancienne version), supprimez-le : cette page etait accessible sans connexion
 
 ## 4. Dependances PHP
 Le projet utilise FlightPHP via Composer. Il faut donc que le dossier `vendor/` soit present sur l'hebergement.
 
 Deux options pratiques :
 
-- lancer `composer install --no-dev` en local puis envoyer aussi le dossier `vendor/` en FTP
+- lancer `composer install --no-dev` en local puis envoyer aussi le dossier `vendor/` en FTP (a refaire apres chaque mise a jour de `composer.lock`)
 - ou lancer Composer directement sur l'hebergement si votre offre et votre acces OVH le permettent
 
 ## 5. Droits et emplacement
@@ -126,6 +126,7 @@ Exemples de scripts :
 - aucune diffusion de l'email eleve vers l'entreprise
 - discussions eleve/entreprise uniquement dans la webapp
 - alertes email volontairement neutres, avec lecture detaillee apres connexion
+- `.htaccess` refuse l'acces web aux dossiers `app/`, `config/`, `docs/`, `scripts/`, `vendor/` et aux fichiers SQL, Markdown et Composer (les taches CRON ne passent pas par le web)
 
 ## 8. Premier compte admin
 
